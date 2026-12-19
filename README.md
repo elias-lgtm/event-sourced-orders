@@ -19,7 +19,7 @@ A Java 21 and Spring Boot API that models order lifecycle changes as an append-o
 - Versioned events with a unique order/version constraint
 
 ## Run
-Requires JDK 21 and Maven.
+Requires JDK 21 and Maven. Run the automated integration tests with `mvn test`.
 
 ```bash
 mvn spring-boot:run
@@ -27,7 +27,7 @@ mvn spring-boot:run
 
 API base: http://localhost:8080/api/orders
 
-## Example
+## Tests\n\nThe integration tests use an isolated in-memory H2 database and verify order creation, amount validation, payment and shipping transitions, cancellation, event history, invalid transitions, and missing orders. GitHub Actions runs the test suite on pushes and pull requests to `main`.\n\n## Example
 ```bash
 curl -X POST http://localhost:8080/api/orders -H "Content-Type: application/json" -d '{"amount":125.50}'
 ```
