@@ -2,6 +2,7 @@ package com.eliasabdu.orders;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,6 +19,7 @@ public class OrderController {
     }
 
     public record CreateOrderRequest(
+        @NotNull(message = "Amount is required.")
         @DecimalMin(value = "0.01", message = "Amount must be positive.") BigDecimal amount
     ) {}
 
